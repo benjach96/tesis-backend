@@ -1,0 +1,19 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Serverless build output
+.serverless/
+.webpack/
+
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.esbuild/
+serverless.prod.yml
+coverage/
+.scannerwork/

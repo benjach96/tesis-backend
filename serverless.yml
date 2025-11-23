@@ -1,0 +1,38 @@
+service: tesis
+frameworkVersion: "*"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-2
+  stage: dev
+  environment:
+    DB_HOST: ${env:DB_HOST, ''}
+    DB_USER: ${env:DB_USER, ''}
+    DB_PASS: ${env:DB_PASS, ''}
+    DB_NAME: ${env:DB_NAME, ''}
+    DB_PORT: ${env:DB_PORT, ''}
+    ML_API_URL: ${env:ML_API_URL, ''}
+
+functions:
+  api:
+    handler: src/handlers/api.handler
+    timeout: 60
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: ANY
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    target: node18
+    platform: node
+    concurrency: 10
+    outdir: dist
